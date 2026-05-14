@@ -84,9 +84,9 @@ export default function LoginPage() {
           </p>
 
           {/* Helper Badge for Reviewer */}
-          <div className="mt-3 px-3 py-1 rounded-full bg-secondary text-[11px] text-secondary-foreground font-mono">
+          {/* <div className="mt-3 px-3 py-1 rounded-full bg-secondary text-[11px] text-secondary-foreground font-mono">
             Demo: <span className="font-bold">admin</span> / <span className="font-bold">admin123</span>
-          </div>
+          </div> */}
         </div>
 
         {/* Global Error Notice */}
