@@ -1,0 +1,16 @@
+[
+  {
+    "id": "inc_1",
+    "source": "Order INV-20260514-001",
+    "amount": 44000,
+    "date": "2026-05-13T08:30:00.000Z",
+    "isAutoSync": true
+  },
+  {
+    "id": "inc_2",
+    "source": "Penjualan Softener Tambahan",
+    "amount": 15000,
+    "date": "2026-05-14T10:00:00.000Z",
+    "isAutoSync": false
+  }
+]

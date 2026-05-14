@@ -1,0 +1,16 @@
+[
+  {
+    "id": "exp_1",
+    "description": "Tagihan Listrik Bulanan",
+    "category": "listrik",
+    "amount": 250000,
+    "date": "2026-05-02T00:00:00.000Z"
+  },
+  {
+    "id": "exp_2",
+    "description": "Beli Deterjen & Softener 5L",
+    "category": "sabun",
+    "amount": 75000,
+    "date": "2026-05-10T00:00:00.000Z"
+  }
+]

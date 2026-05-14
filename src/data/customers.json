@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cust_1",
+    "name": "Budi Santoso",
+    "phone": "081122334455",
+    "address": "Kuningan, Jakarta",
+    "totalOrders": 12,
+    "totalSpending": 528000,
+    "joinedDate": "2026-01-15T00:00:00.000Z"
+  },
+  {
+    "id": "cust_2",
+    "name": "Siti Rahma",
+    "phone": "085566778899",
+    "address": "Tebet, Jakarta",
+    "totalOrders": 5,
+    "totalSpending": 120000,
+    "joinedDate": "2026-03-10T00:00:00.000Z"
+  },
+  {
+    "id": "cust_3",
+    "name": "Andi Wijaya",
+    "phone": "081999888777",
+    "address": "Menteng, Jakarta",
+    "totalOrders": 2,
+    "totalSpending": 85000,
+    "joinedDate": "2026-04-20T00:00:00.000Z"
+  }
+]

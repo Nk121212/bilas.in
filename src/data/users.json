@@ -1,0 +1,34 @@
+[
+  {
+    "id": "usr_1",
+    "username": "admin",
+    "passwordHash": "admin123",
+    "name": "Admin Laundry",
+    "role": "owner",
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "usr_1778773011889",
+    "username": "imam",
+    "passwordHash": "password_imam",
+    "name": "Imam Pendul",
+    "role": "manager",
+    "createdAt": "2026-05-14T15:36:51.889Z"
+  },
+  {
+    "id": "usr_1778773031096",
+    "username": "wahyu",
+    "passwordHash": "password_wahyu",
+    "name": "Wahyu",
+    "role": "manager",
+    "createdAt": "2026-05-14T15:37:11.096Z"
+  },
+  {
+    "id": "usr_1778773046525",
+    "username": "kasir1",
+    "passwordHash": "password_kasir1",
+    "name": "Kasir",
+    "role": "kasir",
+    "createdAt": "2026-05-14T15:37:26.525Z"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "role_owner",
+    "code": "owner",
+    "name": "Pemilik (Owner)",
+    "menus": [
+      "dashboard",
+      "orders",
+      "finance",
+      "customers",
+      "reports",
+      "settings"
+    ],
+    "isSystem": true
+  },
+  {
+    "id": "role_manager",
+    "code": "manager",
+    "name": "Manajer Operasional",
+    "menus": [
+      "dashboard",
+      "orders",
+      "finance",
+      "customers",
+      "reports"
+    ],
+    "isSystem": false
+  },
+  {
+    "id": "role_kasir",
+    "code": "kasir",
+    "name": "Staf Kasir",
+    "menus": [
+      "dashboard",
+      "orders",
+      "customers"
+    ],
+    "isSystem": false
+  }
+]

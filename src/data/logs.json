@@ -1,0 +1,23 @@
+[
+  {
+    "id": "log_1778773011943",
+    "action": "Tambah Akun",
+    "details": "Akun staf baru \"Imam Pendul\" (imam) didaftarkan dengan peran: manager.",
+    "timestamp": "2026-05-14T15:36:51.943Z",
+    "user": "Admin Laundry"
+  },
+  {
+    "id": "log_1778773031105",
+    "action": "Tambah Akun",
+    "details": "Akun staf baru \"Wahyu\" (wahyu) didaftarkan dengan peran: manager.",
+    "timestamp": "2026-05-14T15:37:11.105Z",
+    "user": "Admin Laundry"
+  },
+  {
+    "id": "log_1778773046539",
+    "action": "Tambah Akun",
+    "details": "Akun staf baru \"Kasir\" (kasir1) didaftarkan dengan peran: kasir.",
+    "timestamp": "2026-05-14T15:37:26.539Z",
+    "user": "Admin Laundry"
+  }
+]
