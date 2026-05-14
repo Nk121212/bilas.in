@@ -4,6 +4,9 @@ import { persist } from 'zustand/middleware';
 interface UIState {
   isSidebarCollapsed: boolean;
   toggleSidebar: () => void;
+  isMobileMenuOpen: boolean;
+  toggleMobileMenu: () => void;
+  closeMobileMenu: () => void;
   theme: 'light' | 'dark';
   setTheme: (theme: 'light' | 'dark') => void;
   toggleTheme: () => void;
@@ -14,6 +17,9 @@ export const useUIStore = create<UIState>()(
     (set) => ({
       isSidebarCollapsed: false,
       toggleSidebar: () => set((state) => ({ isSidebarCollapsed: !state.isSidebarCollapsed })),
+      isMobileMenuOpen: false,
+      toggleMobileMenu: () => set((state) => ({ isMobileMenuOpen: !state.isMobileMenuOpen })),
+      closeMobileMenu: () => set({ isMobileMenuOpen: false }),
       theme: 'light',
       setTheme: (theme) => {
         set({ theme });

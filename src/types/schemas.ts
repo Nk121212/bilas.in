@@ -110,3 +110,15 @@ export const RolePermissionSchema = z.object({
 });
 
 export type RolePermission = z.infer<typeof RolePermissionSchema>;
+
+// System Settings Schema
+export const SystemSettingsSchema = z.object({
+  storeName: z.string().default('Bilas.in Premium Laundry'),
+  phone: z.string().default('081234567890'),
+  address: z.string().default('Jl. Sudirman No. 88, Jakarta Selatan'),
+  thermalPrinterWidth: z.number().default(58),
+  currency: z.string().default('IDR'),
+  archiveStartDate: z.string().default('2026-01-01'),
+});
+
+export type SystemSettings = z.infer<typeof SystemSettingsSchema>;

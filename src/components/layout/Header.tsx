@@ -8,7 +8,7 @@ import { useAuthStore } from '@/stores/useAuthStore';
 
 export const Header: React.FC = () => {
   const router = useRouter();
-  const { theme, toggleTheme } = useUIStore();
+  const { theme, toggleTheme, toggleMobileMenu } = useUIStore();
   const { user, logout } = useAuthStore();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -38,7 +38,11 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-20 flex items-center justify-between h-16 px-6 border-b border-border bg-card/80 backdrop-blur-md">
       {/* Mobile menu trigger button */}
       <div className="flex items-center gap-3 md:hidden">
-        <button className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted">
+        <button
+          onClick={toggleMobileMenu}
+          className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted active:scale-95 transition-all"
+          title="Buka Menu Navigasi"
+        >
           <Menu className="w-5 h-5" />
         </button>
         <span className="font-bold text-lg text-foreground">bilas.in</span>

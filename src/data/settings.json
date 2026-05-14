@@ -3,5 +3,6 @@
   "phone": "081234567890",
   "address": "Jl. Sudirman No. 88, Jakarta Selatan",
   "thermalPrinterWidth": 58,
-  "currency": "IDR"
+  "currency": "IDR",
+  "archiveStartDate": "2026-01-01"
 }

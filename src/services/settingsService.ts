@@ -5,7 +5,12 @@ import {
   type ServicePackage, 
   RolePermissionSchema, 
   type RolePermission, 
-  LogSchema 
+  LogSchema,
+  SystemSettingsSchema,
+  type SystemSettings,
+  OrderSchema,
+  IncomeSchema,
+  ExpenseSchema
 } from '@/types/schemas';
 
 // Seed Awal Paket Layanan Default
@@ -187,6 +192,117 @@ export class SettingsService {
     );
 
     return roles[index];
+  }
+
+  // ==========================================
+  // BAGIAN 3: PENGATURAN UMUM & SIKLUS ARSIP
+  // ==========================================
+
+  /**
+   * Mengambil pengaturan sistem umum termasuk tanggal mulai siklus arsip
+   */
+  static async getSystemSettings(): Promise<SystemSettings> {
+    try {
+      return await readJson('settings.json', SystemSettingsSchema);
+    } catch {
+      const defaultSettings: SystemSettings = {
+        storeName: 'Bilas.in Premium Laundry',
+        phone: '081234567890',
+        address: 'Jl. Sudirman No. 88, Jakarta Selatan',
+        thermalPrinterWidth: 58,
+        currency: 'IDR',
+        archiveStartDate: '2026-01-01',
+      };
+      await writeJson('settings.json', defaultSettings, SystemSettingsSchema);
+      return defaultSettings;
+    }
+  }
+
+  /**
+   * Memperbarui pengaturan sistem termasuk tanggal jangkar waktu awal arsip
+   */
+  static async updateSystemSettings(
+    data: Partial<SystemSettings>,
+    currentUser: string
+  ): Promise<SystemSettings> {
+    const current = await this.getSystemSettings();
+    const updated: SystemSettings = { ...current, ...data };
+
+    await writeJson('settings.json', updated, SystemSettingsSchema);
+
+    await this.logAction(
+      'Update Pengaturan',
+      `Pengaturan sistem umum dimutakhirkan (Tanggal Awal Arsip: ${updated.archiveStartDate}).`,
+      currentUser
+    );
+
+    return updated;
+  }
+
+  /**
+   * Mengunduh/mengambil seluruh snapshot transaksi dan mereset berkas aktif jika sudah 3 tahun
+   */
+  static async archiveAndResetTransactions(currentUser: string): Promise<{
+    success: boolean;
+    snapshot?: unknown;
+    message: string;
+  }> {
+    const settings = await this.getSystemSettings();
+    const startDate = new Date(settings.archiveStartDate || '2026-01-01');
+    const now = new Date();
+
+    // Validasi siklus umur 3 tahun
+    // Rentang 3 tahun perkiraan = 3 * 365 * 24 * 60 * 60 * 1000 ms
+    const threeYearsInMs = 3 * 365.25 * 24 * 60 * 60 * 1000;
+    const diffMs = now.getTime() - startDate.getTime();
+
+    // Baca data aktif untuk dibundel
+    const orders = await readJson('orders.json', z.array(OrderSchema));
+    const income = await readJson('income.json', z.array(IncomeSchema));
+    const expenses = await readJson('expenses.json', z.array(ExpenseSchema));
+
+    const snapshotPayload = {
+      generatedAt: now.toISOString(),
+      archiveCycleStartDate: settings.archiveStartDate,
+      totalOrders: orders.length,
+      totalIncomeRecords: income.length,
+      totalExpenseRecords: expenses.length,
+      data: {
+        orders,
+        income,
+        expenses,
+      },
+    };
+
+    if (diffMs < threeYearsInMs) {
+      // Belum mencapai 3 tahun, kembalikan data untuk backup saja tanpa menghapus
+      return {
+        success: false,
+        snapshot: snapshotPayload,
+        message: 'Belum mencapai siklus 3 tahun dari waktu awal. Mengunduh salinan cadangan murni tanpa merusak/mengosongkan data aktif.',
+      };
+    }
+
+    // Jika sudah mencapai 3 tahun atau lebih, lakukan reset/pengosongan data pada aplikasi
+    await writeJson('orders.json', [], z.array(OrderSchema));
+    await writeJson('income.json', [], z.array(IncomeSchema));
+    await writeJson('expenses.json', [], z.array(ExpenseSchema));
+
+    // Reset rentang waktu awal ke hari ini setelah pembersihan berhasil
+    const nextStartDate = now.toISOString().slice(0, 10);
+    await this.updateSystemSettings({ archiveStartDate: nextStartDate }, currentUser);
+
+    await this.logAction(
+      'Arsip & Pemusnahan Data',
+      `Siklus 3 tahun tercapai. Seluruh data transaksi di-backup dan dikosongkan. Tanggal awal baru diatur ke ${nextStartDate}.`,
+      currentUser
+    );
+
+    return {
+      success: true,
+      snapshot: snapshotPayload,
+      message: 'Siklus 3 tahun telah tercapai. Data transaksi berhasil diunduh dan dikosongkan dari sistem aktif.',
+    };
   }
 
   /**

@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/Input';
 import { Plus, Trash2, CheckCircle2, XCircle } from 'lucide-react';
 import { formatRupiah } from '@/utils/formatters';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { ArchiveConfigSection } from './ArchiveConfigSection';
 
 export const ServicesConfigTab: React.FC<{ initialServices: ServicePackage[] }> = ({
   initialServices,
@@ -98,7 +99,8 @@ export const ServicesConfigTab: React.FC<{ initialServices: ServicePackage[] }> 
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div className="space-y-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Kolom Kiri: Form Buat Layanan Baru */}
       <div className="p-6 rounded-3xl bg-card border border-border shadow-sm h-fit">
         <h3 className="text-sm font-bold text-foreground mb-4">Tambah Paket Layanan</h3>
@@ -223,6 +225,10 @@ export const ServicesConfigTab: React.FC<{ initialServices: ServicePackage[] }> 
           )}
         </div>
       </div>
+      </div>
+
+      {/* Bagian Manajemen Arsip & Pembersihan Transaksi 3 Tahunan */}
+      <ArchiveConfigSection />
     </div>
   );
 };
